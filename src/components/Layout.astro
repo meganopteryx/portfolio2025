@@ -1,0 +1,53 @@
+---
+import '../styles/globals.css';
+import '../styles/index.css';
+import './Layout.css';
+import Footer from './Footer.astro';
+import defaultImage from '../assets/about/portrait.png';
+import { pagePath } from '../lib/pagePath';
+
+interface Props {
+  title: string;
+  description: string;
+  /* Image for link previews: a path under public/, or an imported image's .src */
+  image?: string;
+}
+
+const { title, description, image = defaultImage.src } = Astro.props;
+const canonical = new URL(pagePath(Astro.url), Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/Logo-light.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meganopteryx Design" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="app-container">
+      {/* Modals opened by React islands are portalled in here */}
+      <div id="modal-root"></div>
+
+      <main class="layout-main">
+        <slot />
+      </main>
+
+      <footer class="layout-footer">
+        <Footer />
+      </footer>
+    </div>
+  </body>
+</html>

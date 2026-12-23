@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import ReactDOM from 'react-dom';
-import { createFocusTrap, FocusTrap as FocusTrapType } from 'focus-trap';
+import { createFocusTrap, type FocusTrap as FocusTrapType } from 'focus-trap';
 import './Modal.css';
 
 interface ModalProps {
@@ -121,16 +121,9 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onRequestClose, children, labelle
       try {
         // prefer a scrollable inner element with class `.modal-body` if present,
         // otherwise fall back to the modal content container itself.
-        // TypeScript can be conservative about the element type returned from
-        // querySelector. Cast to HTMLElement so we can access scrolling APIs.
-        const scrollEl = (contentRef.current!.querySelector('.modal-body') ?? contentRef.current!) as HTMLElement;
-        if (scrollEl && 'scrollTo' in scrollEl) {
-          // smooth behavior on open per user request
-          scrollEl.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-        } else if (scrollEl) {
-          // Fallback assignment with a cast to avoid strict-typing issues in some TS configs
-          (scrollEl as any).scrollTop = 0;
-        }
+        const scrollEl = contentRef.current!.querySelector('.modal-body') ?? contentRef.current!;
+        // smooth behavior on open per user request
+        scrollEl.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
       } catch {
         // ignore any runtime errors
       }

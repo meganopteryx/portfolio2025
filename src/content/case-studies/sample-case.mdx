@@ -4,16 +4,17 @@ date: "2025-09-01"
 slug: "sample-case"
 tags: ["UX", "React"]
 featured: false
-coverImage: "./images/business-coin/cover.webp"
+coverImage: "/case-studies/business-coin/cover.webp"
 summary: "Demonstrates MDX content with callouts and responsive images."
 role: "Designer / Dev"
 tools: ["React", "Vite", "MDX"]
 hideFromIndex: true
+draft: true
 ---
 
-import Callout from '../../components/mdx/Callout';
-import Figure from '../../components/mdx/Figure';
-import ResponsiveImage from '../../components/mdx/ResponsiveImage';
+import Callout from '../../components/mdx/Callout.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import ResponsiveImage from '../../components/mdx/ResponsiveImage.astro';
 
 ## MDX title starts at H2 so the container can host the H1
 
@@ -36,11 +37,11 @@ Reduced onboarding friction and improved comprehension metrics.
 Below is a responsive image with a caption:
 
 <Figure caption="Before: Dense data table that confused users" credit="Screenshot from user testing">
-  <ResponsiveImage src="./images/cover.png" alt="Dense table interface" />
+  <ResponsiveImage src="/case-studies/business-coin/cover.webp" alt="Dense table interface" />
 </Figure>
 
 You can also use standard Markdown images if you prefer:
 
-![Alt text for accessibility](./images/cover.png)
+![Alt text for accessibility](/case-studies/business-coin/cover.webp)
 
 

@@ -11,6 +11,12 @@ h3 + .figure {
   margin-top: var(--space-xl);
 }
 
+/* <br className="clearfix" /> in MDX starts the next content below any floated figures.
+   Only for br: callouts with this class should stay beside the figure. */
+br.clearfix {
+  clear: both;
+}
+
 .figure img {
   display: block;
   width: 100%;

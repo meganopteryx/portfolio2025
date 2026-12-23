@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  className?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { src, alt = '', width, height, className, loading = 'lazy' } = Astro.props;
+
+const style = {
+  ...(width ? { width: `${width}px` } : {}),
+  ...(height ? { height: `${height}px` } : {}),
+};
+---
+
+<img src={src} alt={alt} class={className} loading={loading} style={style} />

@@ -8,7 +8,7 @@ const ContactModal: React.FC = () => {
         <p>I'd love to hear from you! I'm most active on Discord these days but I try to check my email fairly often.</p>
             {/* TODO: Put the appropriate social icons here */}
             <ul>
-                <li><a href="https://www.instagram.com/meganopteryx/">Instagram</a></li>
+                <li><a href="https://www.instagram.com/meganopteryxdesign/">Instagram</a></li>
                 <li><a href="https://github.com/meganopteryx">Github</a></li>
                 <li><a href="https://www.inaturalist.org/people/meganopteryx">iNaturalist</a></li>
                 <li><a href="https://bsky.app/profile/meganopteryx.bsky.social">Bluesky</a></li>

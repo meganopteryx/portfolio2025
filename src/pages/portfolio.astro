@@ -1,0 +1,29 @@
+---
+import Layout from '../components/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PortfolioBrowser from '../components/PortfolioBrowser';
+import { getAllProjects } from '../lib/buildProjectIndex';
+import './_Portfolio.css';
+
+const projects = await getAllProjects();
+---
+
+<Layout
+  title="Portfolio | Meganopteryx Design"
+  description="Selected work by Megan Kossa: 3D printed products, resin and costume jewelry, web app design and more."
+  image="/case-studies/business-coin/cover.webp"
+>
+  <div class="portfolioPage">
+    <PageHeader title="Portfolio" />
+
+    <PortfolioBrowser client:load projects={projects} />
+
+    <p class="portfolioPage-note">
+      Note: More projects coming soon! Still working through my backlog.
+    </p>
+    <p>
+      If you'd like to see some of my older work, please visit my archive site at{' '}
+      <a href="http://meganopteryx-archive.netlify.app">http://meganopteryx-archive.netlify.app</a>.
+    </p>
+  </div>
+</Layout>

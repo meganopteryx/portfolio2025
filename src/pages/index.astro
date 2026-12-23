@@ -1,0 +1,22 @@
+---
+import Layout from '../components/Layout.astro';
+import Header from '../components/Header.astro';
+import HomeCard from '../components/HomeCard.astro';
+import aboutImage from '../assets/home/about-panel.jpg';
+import shopImage from '../assets/home/shop-panel.png';
+
+// Public-folder asset, so it's referenced by URL, not imported
+const portfolioImage = '/case-studies/business-coin/cover.webp';
+---
+
+<Layout
+  title="Meganopteryx Design | 3D Printing, Product Design and Illustration"
+  description="Megan Kossa is a designer, developer and maker in Bryan, Texas, working in 3D printing, product design, illustration and web development."
+>
+  <Header />
+  <div class="homeCardGrid">
+    <HomeCard title="Portfolio" to="/portfolio" image={portfolioImage} bgColor="#d0b89c" />
+    <HomeCard title="About" to="/about" image={aboutImage.src} bgColor="#ffffff" />
+    <HomeCard title="Shop" to="/shop" image={shopImage.src} bgColor="var(--teal-grey)" />
+  </div>
+</Layout>

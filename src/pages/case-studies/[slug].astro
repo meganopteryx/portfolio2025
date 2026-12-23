@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ResponsiveImage from '../../components/mdx/ResponsiveImage.astro';
+import { getCaseStudies } from '../../lib/buildProjectIndex';
+import './_CaseStudyDetail.css';
+
+export async function getStaticPaths() {
+  const entries = await getCaseStudies();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, coverImage } = entry.data;
+const { Content } = await render(entry);
+
+// The page header has the h1, so bump any h1 in the content down a level
+const components = { h1: 'h2', img: ResponsiveImage };
+---
+
+<Layout
+  title={`${title} | Meganopteryx Design`}
+  description={summary ?? `${title}, a case study by Megan Kossa.`}
+  image={coverImage}
+>
+  <PageHeader title={title} />
+  <header class="caseHero">
+    {coverImage && <img src={coverImage} alt={title} />}
+    {summary && <p class="summary">{summary}</p>}
+  </header>
+  <article class="caseBody">
+    <Content components={components} />
+  </article>
+</Layout>

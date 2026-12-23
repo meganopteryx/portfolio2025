@@ -1,0 +1,17 @@
+---
+import './CaptionedImage.css';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  className?: string;
+}
+
+const { src, alt, caption, className } = Astro.props;
+---
+
+<figure class:list={['captionedImage', className]}>
+  <img class="captionedImage-img" src={src} alt={alt} />
+  <figcaption class="captionedImage-caption">{caption}</figcaption>
+</figure>

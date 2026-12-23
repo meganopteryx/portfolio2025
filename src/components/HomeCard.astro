@@ -1,0 +1,18 @@
+---
+import './HomeCard.css';
+
+interface Props {
+  title: string;
+  to: string;
+  image: string;
+  bgColor?: string;
+}
+
+const { title, to, image, bgColor } = Astro.props;
+---
+
+<a href={to} class="homeCard" style={bgColor ? { backgroundColor: bgColor } : undefined}>
+  <img src={image} alt="" class="homeCard-image" />
+  <span class="homeCard-scrim" aria-hidden="true"></span>
+  <span class="homeCard-title">{title}</span>
+</a>

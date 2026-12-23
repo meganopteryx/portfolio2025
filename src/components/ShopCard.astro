@@ -1,0 +1,40 @@
+---
+import Button from './Button';
+import './ShopCard.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  size: 'hero' | 'grid';
+  href?: string;
+  cta?: { label: string; href: string };
+  /* Painted behind the image, for transparent PNGs — same idea as HomeCard's bgColor. */
+  bgColor?: string;
+  /* 'contain' letterboxes instead of cropping — for logos/artwork that shouldn't lose edges. */
+  fit?: 'cover' | 'contain';
+}
+
+const { title, description, image, size, href, cta, bgColor, fit } = Astro.props;
+
+// Hero card has its own actionable button, so the card itself must not also
+// be a link — nesting a button inside an anchor is an accessibility anti-pattern.
+const Wrapper = cta ? 'div' : 'a';
+const linkProps = cta ? {} : { href, target: '_blank', rel: 'noreferrer' };
+
+const imageStyle = {
+  ...(bgColor ? { backgroundColor: bgColor } : {}),
+  ...(fit ? { objectFit: fit } : {}),
+};
+---
+
+<Wrapper class={`shopCard shopCard-${size}`} {...linkProps}>
+  <img src={image} alt="" class="shopCard-image" style={imageStyle} />
+  <div class="shopCard-body">
+    <p class="shopCard-title">{title}</p>
+    <p class="shopCard-description">{description}</p>
+    {cta && (
+      <Button variant="primary" href={cta.href}>{cta.label}</Button>
+    )}
+  </div>
+</Wrapper>

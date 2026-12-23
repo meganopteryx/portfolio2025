@@ -1,0 +1,74 @@
+---
+interface Props {
+  variant?: 'quote' | 'tip' | 'summary';
+  className?: string;
+  title?: string; // for tip/summary
+  author?: string; // for quote
+  source?: string; // for quote
+  align?: 'left' | 'center' | 'right';
+}
+
+const { variant = 'quote', className, title, author, source, align = 'left' } = Astro.props;
+
+// tip / summary style
+const accent = variant === 'tip' ? '#1a7f3c' : '#2c6495';
+const bg = variant === 'tip' ? '#0f2a1a' : '#142437';
+---
+
+{variant === 'quote' ? (
+  <figure
+    class={className}
+    style={{
+      display: 'flow-root', // sit beside floated figures, not underneath them
+      margin: '1rem 0',
+      padding: '1rem 1.25rem',
+      background: '#142437',
+      borderLeft: '6px solid #3975aa',
+      borderRadius: '8px',
+    }}
+  >
+    <blockquote
+      style={{
+        margin: '0',
+        color: '#eaf2fb',
+        fontStyle: 'italic',
+        lineHeight: '1.7',
+        textAlign: align,
+      }}
+    >
+      <slot />
+    </blockquote>
+    {(author || source) && (
+      <figcaption
+        style={{
+          marginTop: '.6rem',
+          color: '#a9c7ea',
+          fontSize: '.9rem',
+          textAlign: align,
+        }}
+      >
+        {author && <span>— {author}</span>}
+        {author && source && <span> · </span>}
+        {source && <span>{source}</span>}
+      </figcaption>
+    )}
+  </figure>
+) : (
+  <div
+    class={className}
+    style={{
+      display: 'flow-root', // sit beside floated figures, not underneath them
+      margin: '1rem 0',
+      padding: '0.9rem 1.1rem',
+      background: bg,
+      borderLeft: `6px solid ${accent}`,
+      borderRadius: '8px',
+      color: '#eaf2fb',
+    }}
+  >
+    {title && (
+      <div style={{ fontWeight: '700', color: accent, marginBottom: '0.4rem' }}>{title}</div>
+    )}
+    <div style={{ lineHeight: '1.7' }}><slot /></div>
+  </div>
+)}
