@@ -1,10 +1,10 @@
 # Meganopteryx DOTCOM
 
-A React + TypeScript + Vite site
+An Astro + React + TypeScript site
 
 Welcome to my website! I'm bullying Claude into helping me with this one sometimes. It's a work in progress. 
 
-Also debating moving it to Astro so we get server-side rendering, which is nice for AI consumption (it can't seem to even see client-side rendered content which... hmmm). 
+It used to be a client-rendered React app. Now Astro builds every page to real HTML, so search engines and AI tools can actually read it.
 
 There's a balance between using the most up-to-date CSS styles and React tech, and getting the thing done, as usual. As soon as you publish something, it's out of date. The endless struggle.
 
@@ -14,16 +14,25 @@ I get to be indecisive on this project!
 
 Maybe/maybe not.
 
-## Modal system (Claude notes)
+## Running it
 
-The `feature/case-study-tweaks` branch adds a small global modal system. Quick notes:
+Needs the Node version in `.nvmrc` (`nvm use` picks it up).
 
-- `ModalProvider` is mounted in `src/main.tsx` so the modal manager is available globally.
-- `useModal()` is available from `src/hooks/useModal.ts` and returns `{ openModal, closeModal, openConfirm }`.
-- `openModal(node, opts?)` opens a modal with the supplied React node as content.
-- `closeModal(id?)` closes the top modal or the modal with a specific id.
-- `openConfirm(renderer)` is a Promise-based convenience for confirm-style dialogs and remains available.
-- `Modal` uses `focus-trap` for keyboard focus trapping and manages scroll lock, Escape-to-close, and click-outside-to-close.
+- `npm run dev`: dev server at http://localhost:5173, drafts included
+- `npm run build`: type check, then build to `dist/`
+- `npm run preview`: serve the built site locally
+- `npm run lint`: ESLint for the React and TypeScript files
 
-Example usage is in the project root README section created on the branch; see `src/hooks/useModal.ts` and `src/components/modal-context.tsx` for implementation details.
+## How it's put together (Claude notes)
 
+- `src/pages/`: one file per URL. Files starting with `_` are page styles, not pages.
+- `src/components/*.astro`: plain HTML at build time, no browser JavaScript.
+- `src/components/*.tsx`: React, for the parts that need interaction. Only `ContactButton` and `PortfolioBrowser` run in the browser.
+- `src/content/case-studies/*.mdx`: case studies. `draft: true` keeps one out of production, and `hideFromIndex: true` publishes it but leaves it off the portfolio page.
+- `src/content/portfolio/projectlist.ts`: every other portfolio project.
+
+### Modals
+
+- Each React island that opens a modal wraps itself in `ModalProvider`.
+- `useModal()` from `src/components/modal/useModal.ts` returns `{ openModal, closeModal, openConfirm }`.
+- `Modal` handles the focus trap, scroll lock, Escape to close, and click outside to close.
