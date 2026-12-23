@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
-import { getAllProjects } from '../lib/buildProjectIndex';
-import PortfolioCard from '../components/PortfolioCard';
-import PageHeader from '../components/PageHeader';
-import Tag from '../components/Tag';
-import Button from '../components/Button';
-import './Portfolio.css';
+import type { Project } from '../content/portfolio/projectlist';
+import { ModalProvider } from './modal/ModalContext';
+import PortfolioCard from './PortfolioCard';
+import Tag from './Tag';
+import Button from './Button';
 
-// Wrapped in <Layout> by its route in App.tsx
-function PortfolioPage() {
-  const projects = useMemo(() => getAllProjects(), []);
+interface PortfolioBrowserProps {
+  projects: Project[];
+}
 
+// React island: the tag filters and project cards on the portfolio page.
+// Its layout styles are in pages/_Portfolio.css with the rest of that page.
+export default function PortfolioBrowser({ projects }: PortfolioBrowserProps) {
   // This is to handle tags set in lowercase by accident
   const allTags = useMemo(() => {
     const byKey = new Map<string, string>();
@@ -38,9 +40,7 @@ function PortfolioPage() {
       : projects.filter((p) => p.tags?.some((t) => selectedTags.includes(t.toLowerCase())));
 
   return (
-    <div className="portfolioPage">
-      <PageHeader title="Portfolio" />
-
+    <ModalProvider>
       <div className="portfolioPage-filters">
         <p className="portfolioPage-filterHint">Click the tags to filter</p>
         <div className="portfolioPage-tagRow">
@@ -66,16 +66,6 @@ function PortfolioPage() {
           <PortfolioCard key={project.slug ?? project.id} project={project} />
         ))}
       </div>
-
-      <p className="portfolioPage-note">
-        Note: More projects coming soon! Still working through my backlog.
-      </p>
-      <p>
-        If you'd like to see some of my older work, please visit my archive site at{' '}
-        <a href="http://meganopteryx-archive.netlify.app">http://meganopteryx-archive.netlify.app</a>.
-      </p>
-    </div>
+    </ModalProvider>
   );
 }
-
-export default PortfolioPage;

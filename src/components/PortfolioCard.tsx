@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import type { Project } from '../content/portfolio/projectlist';
 import Tag from './Tag';
 import GalleryIcon from './icons/GalleryIcon';
@@ -64,8 +63,8 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
   }
 
   return (
-    <Link className="portfolioCard" to={`/case-studies/${project.slug}`}>
+    <a className="portfolioCard" href={`/case-studies/${project.slug}`}>
       {body}
-    </Link>
+    </a>
   );
 }
