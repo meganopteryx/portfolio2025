@@ -1,0 +1,22 @@
+---
+import MeganopteryxLogo from './icons/MeganopteryxLogo.astro';
+import SectionNav from './SectionNav.astro';
+import './PageHeader.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="pageHeader">
+  <div class="pageHeader-top">
+    <a href="/" class="pageHeader-logo" aria-label="Meganopteryx Design, Home">
+      <div class="pageHeader-glyph"><MeganopteryxLogo /></div>
+      <p class="pageHeader-logoText">Meganopteryx Design</p>
+    </a>
+    <SectionNav />
+  </div>
+  <h1>{title}</h1>
+</div>

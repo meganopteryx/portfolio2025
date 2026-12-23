@@ -1,0 +1,23 @@
+---
+import './Figure.css';
+
+interface Props {
+  caption?: string;
+  credit?: string;
+  className?: string;
+  align?: 'left' | 'center' | 'right';
+}
+
+const { caption, credit, className, align = 'center' } = Astro.props;
+---
+
+<figure class:list={['figure', className]} style={{ textAlign: align }}>
+  <slot />
+  {(caption || credit) && (
+    <figcaption class="figure-caption">
+      {caption && <span>{caption}</span>}
+      {caption && credit && <span> </span>}
+      {credit && <span class="figure-credit">({credit})</span>}
+    </figcaption>
+  )}
+</figure>
