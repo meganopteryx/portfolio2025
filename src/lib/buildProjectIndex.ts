@@ -1,64 +1,32 @@
-import type { Project, ProjectDisplayType } from '../content/portfolio/projectlist';
+import { getCollection } from 'astro:content';
+import { projects as baseProjects, type Project } from '../content/portfolio/projectlist';
 
-interface CaseStudyFrontmatter {
-  title?: string;
-  date?: string;
-  slug?: string;
-  tags?: string[];
-  featured?: boolean;
-  coverImage?: string;
-  summary?: string;
-  hideFromIndex?: boolean;
-  role?: string;
-  tools?: string[];
-  gallery?: { source: string; caption?: string }[];
-  links?: { live?: string; source?: string };
-  displayType?: ProjectDisplayType;
+/** Case studies to build pages for. Drafts only show up in `npm run dev`. */
+export function getCaseStudies() {
+  return getCollection('caseStudies', ({ data }) => import.meta.env.DEV || !data.draft);
 }
 
-interface MDXModule {
-  default: unknown;
-  frontmatter?: CaseStudyFrontmatter;
-  frontMatter?: CaseStudyFrontmatter;
-}
-
-// Eagerly import all case-study MDX files so we can read frontmatter at build time
-const modules = import.meta.glob<MDXModule>('../content/case-studies/*.mdx', { eager: true });
-
-/**
- * Map MDX frontmatter to Project shape. Only include MDX entries with a slug.
- */
-export function mdxCaseStudiesToProjects(): Project[] {
-  const results: Project[] = [];
-  for (const [path, mod] of Object.entries(modules)) {
-    const fm = (mod.frontmatter ?? mod.frontMatter) as CaseStudyFrontmatter | undefined;
-    if (!fm) continue;
-    if (!fm.slug) {
-      // try to infer slug from filename
-      const inferred = path.split('/').pop()?.replace(/\.mdx?$/, '');
-      if (inferred) fm.slug = inferred;
-    }
-  if (!fm.slug || !fm.title) continue;
-  if (fm.hideFromIndex) continue; // author requested to hide this case study from portfolio index
-
-    const p: Project = {
-      id: Math.abs(hashCode(fm.slug)),
-      slug: fm.slug,
-      title: fm.title,
-      displayType: fm.displayType ?? 'case-study',
-      shortDescription: fm.summary ?? undefined,
-      description: fm.summary ?? undefined,
-      image: fm.coverImage ?? undefined,
-      tags: fm.tags ?? undefined,
-      date: fm.date ?? undefined,
-      role: fm.role ?? undefined,
-      technologies: fm.tools ?? undefined,
-      gallery: fm.gallery ?? undefined,
-      links: fm.links ?? undefined,
-    };
-    results.push(p);
-  }
-  return results;
+/** Map case study frontmatter to the Project shape. */
+async function caseStudiesToProjects(): Promise<Project[]> {
+  const entries = await getCaseStudies();
+  return entries
+    // author requested to hide this case study from portfolio index
+    .filter(({ data }) => !data.hideFromIndex)
+    .map(({ id, data }) => ({
+      id: Math.abs(hashCode(id)),
+      slug: id,
+      title: data.title,
+      displayType: data.displayType ?? 'case-study',
+      shortDescription: data.summary,
+      description: data.summary,
+      image: data.coverImage,
+      tags: data.tags,
+      date: data.date,
+      role: data.role,
+      technologies: data.tools,
+      gallery: data.gallery,
+      links: data.links,
+    }));
 }
 
 // simple hash for stable-ish numeric id from slug
@@ -70,30 +38,12 @@ function hashCode(str: string) {
   return h;
 }
 
-import { projects as baseProjects } from '../content/portfolio/projectlist';
-
-export function getAllProjects(): Project[] {
-  const mdx = mdxCaseStudiesToProjects();
-  // Prefer MDX entries when slugs collide. We'll index by slug when available, otherwise id.
-  const byKey = new Map<string | number, Project>();
-
-  // first add base projects by id (they may be overwritten by MDX if MDX has the same slug/key)
-  for (const p of baseProjects) {
-    const key = p.id;
-    byKey.set(key, p);
-  }
-
-  // then add/overwrite with MDX-derived projects (prefer slug as key)
-  for (const p of mdx) {
-    const key = (p as Project).slug ?? (p as Project).id;
-    byKey.set(key, p);
-  }
-
-  // Also ensure any base projects that had a slug (legacy) get preserved unless overwritten by MDX
-  for (const p of baseProjects) {
-    const key = p.slug ?? null;
-    if (key && !byKey.has(key)) byKey.set(key, p);
-  }
-
-  return Array.from(byKey.values());
+/** projectlist.ts entries first, then case studies. A case study replaces a list entry with the same slug. */
+export async function getAllProjects(): Promise<Project[]> {
+  const caseStudies = await caseStudiesToProjects();
+  const caseStudySlugs = new Set(caseStudies.map((p) => p.slug));
+  return [
+    ...baseProjects.filter((p) => !p.slug || !caseStudySlugs.has(p.slug)),
+    ...caseStudies,
+  ];
 }
