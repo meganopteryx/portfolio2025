@@ -1,0 +1,51 @@
+---
+/* The whole page for one product. */
+import Layout from './Layout.astro';
+import PageHeader from './PageHeader.astro';
+import ProductView from './ProductView';
+import { describeAvailability, photoUrl, type Product } from '../lib/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const { name, price, descriptionHtml, descriptionText, madeToOrder, leadTime, choices } = product;
+
+const photos = product.photos.map((photo) => ({
+  ...photo,
+  thumbnail: photoUrl(photo.url, 160),
+  large: photoUrl(photo.url, 1060),
+  full: photoUrl(photo.url, 1600),
+}));
+const versions = product.versions.map((v) => ({ ...v, status: describeAvailability(v) }));
+---
+
+<Layout
+  title={`${name} | Meganopteryx Design`}
+  description={descriptionText.slice(0, 200) || `${name}, made by Megan Kossa.`}
+  image={photos[0] && photoUrl(photos[0].url, 1200)}
+>
+  <PageHeader title={name} />
+  <ProductView
+    client:load
+    name={name}
+    price={price}
+    status={describeAvailability(product)}
+    priceToMake={product.availability === 'in-stock' ? madeToOrder?.price : undefined}
+    leadTime={madeToOrder && leadTime}
+    photos={photos}
+    versions={versions}
+  >
+    <div slot="description" set:html={descriptionHtml} />
+
+    {madeToOrder && choices.length > 0 && (
+      <>
+        <h2>Made-to-order choices</h2>
+        <ul>
+          {choices.map((choice) => <li>{choice.name}: {choice.options.join(', ')}</li>)}
+        </ul>
+      </>
+    )}
+  </ProductView>
+</Layout>

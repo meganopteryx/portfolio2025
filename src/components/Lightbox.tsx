@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import type { Project } from '../content/portfolio/projectlist';
 import './Lightbox.css';
 
 interface LightboxProps {
-  project: Project;
+  title: string;
+  description?: string;
+  images: { source: string; caption?: string; alt?: string }[];
+  startIndex?: number;
 }
 
-export default function Lightbox({ project }: LightboxProps) {
-  const images = project.gallery ?? [];
-  const [index, setIndex] = useState(0);
+export default function Lightbox({ title, description, images, startIndex = 0 }: LightboxProps) {
+  const [index, setIndex] = useState(startIndex);
 
   if (images.length === 0) return null;
 
@@ -19,10 +20,8 @@ export default function Lightbox({ project }: LightboxProps) {
   return (
     <div className="modal-body custom-scrollbar lightbox">
       <div className="lightbox-header">
-        <h2 className="lightbox-title">{project.title}</h2>
-        {(project.fullDescription ?? project.description) && (
-          <p className="lightbox-description">{project.fullDescription ?? project.description}</p>
-        )}
+        <h2 className="lightbox-title">{title}</h2>
+        {description && <p className="lightbox-description">{description}</p>}
       </div>
 
       <div className="lightbox-viewer">
@@ -39,7 +38,7 @@ export default function Lightbox({ project }: LightboxProps) {
         <img
           className="lightbox-image"
           src={current.source}
-          alt={current.caption ?? `${project.title} image ${index + 1}`}
+          alt={current.alt ?? current.caption ?? `${title} image ${index + 1}`}
         />
         {images.length > 1 && (
           <button

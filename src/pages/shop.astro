@@ -1,11 +1,26 @@
 ---
 import Layout from '../components/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
 import ShopCard from '../components/ShopCard.astro';
+import { getProducts, SHOP_CACHE, SHOP_CACHE_HEADER, type Product } from '../lib/products';
 import custom3dPrints from '../assets/shop/custom-3d-prints.jpg';
 import etsyShop from '../assets/shop/etsy-shop.jpg';
 import teepublicShop from '../assets/home/shop-panel.png';
 import './_Shop.css';
+
+export const prerender = false;
+
+let products: Product[] | null = null;
+let productsFailed = false;
+try {
+  products = await getProducts();
+} catch (error) {
+  console.error(error);
+  productsFailed = true;
+}
+
+Astro.response.headers.set(SHOP_CACHE_HEADER, SHOP_CACHE);
 ---
 
 <Layout
@@ -15,6 +30,12 @@ import './_Shop.css';
 >
   <div class="shopPage">
     <PageHeader title="Shop" />
+    {productsFailed && <p>Products aren't loading right now. Please check back in a few minutes.</p>}
+    {products && products.length > 0 && (
+      <div class="shopPage-products">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+    )}
     <ShopCard
       size="hero"
       title="Custom 3D Prints"

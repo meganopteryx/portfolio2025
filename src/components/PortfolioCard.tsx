@@ -47,7 +47,13 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
       <button
         type="button"
         className="portfolioCard"
-        onClick={() => openModal(<Lightbox project={project} />)}
+        onClick={() => openModal(
+          <Lightbox
+            title={project.title}
+            description={project.fullDescription ?? project.description}
+            images={project.gallery ?? []}
+          />,
+        )}
       >
         {body}
       </button>

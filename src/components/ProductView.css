@@ -1,0 +1,143 @@
+.productView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin: var(--space-lg) 0;
+}
+
+.productView-photos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Photos come in any shape, so they fill a square. Clicking opens the whole photo. */
+.productView-photo,
+.productView-thumbnail {
+  display: block;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--dark-bg);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.productView-photo {
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.productView-photo img,
+.productView-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.productView-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.productView-thumbnail {
+  width: 72px;
+  border-radius: 8px;
+}
+
+.productView-photo:hover,
+.productView-thumbnail:hover,
+.productView-thumbnail[aria-current='true'] {
+  border-color: var(--blue-accent);
+}
+
+.productView-photo:focus-visible,
+.productView-thumbnail:focus-visible,
+.productView-version:has(:focus-visible) {
+  outline: 2px solid var(--blue-accent);
+  outline-offset: 2px;
+}
+
+.productView-info {
+  overflow-wrap: break-word;
+}
+
+.productView-info h2 {
+  margin-left: 0;
+  font-size: var(--text-lg);
+}
+
+.productView-info .btn {
+  margin-top: var(--space-md);
+}
+
+.productView-price {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.productView-status {
+  margin: 0;
+  color: var(--blue-accent);
+}
+
+.productView-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+  margin: var(--space-lg) 0;
+  padding: 0;
+  border: 0;
+}
+
+.productView-versions legend {
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.productView-version {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid var(--light-text);
+  border-radius: 8px;
+  background: var(--brand-card-bg);
+  cursor: pointer;
+}
+
+.productView-version:hover,
+.productView-version:has(:checked) {
+  border-color: var(--blue-accent);
+}
+
+.productView-version:has(:checked) {
+  background: color-mix(in srgb, var(--blue-accent) 20%, var(--brand-card-bg));
+}
+
+/* The whole box is the button, so the radio itself stays out of sight */
+.productView-version input {
+  position: absolute;
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .productView {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-2xl);
+  }
+
+  .productView-photos,
+  .productView-info {
+    flex: 1;
+    min-width: 0;
+  }
+}

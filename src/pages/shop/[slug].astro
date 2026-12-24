@@ -1,0 +1,27 @@
+---
+import NotFound from '../../components/NotFound.astro';
+import ProductDetail from '../../components/ProductDetail.astro';
+import { getProducts, SHOP_CACHE, SHOP_CACHE_HEADER, type Product } from '../../lib/products';
+
+export const prerender = false;
+
+let products: Product[] | null;
+try {
+  products = await getProducts();
+} catch (error) {
+  console.error(error);
+  // The shop page explains that products aren't loading
+  return Astro.redirect('/shop', 302);
+}
+
+const product = products?.find(({ slug }) => slug === Astro.params.slug);
+
+if (product) {
+  Astro.response.headers.set(SHOP_CACHE_HEADER, SHOP_CACHE);
+} else {
+  // Netlify can't show 404.astro for a page built on request, so render it here
+  Astro.response.status = 404;
+}
+---
+
+{product ? <ProductDetail product={product} /> : <NotFound />}

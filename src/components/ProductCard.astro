@@ -1,0 +1,24 @@
+---
+import { describeAvailability, photoUrl, type Product } from '../lib/products';
+import './ProductCard.css';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const photo = product.photos[0];
+---
+
+<a class="productCard" href={`/shop/${product.slug}`}>
+  {photo ? (
+    <img class="productCard-image" src={photoUrl(photo.url, 720)} alt="" loading="lazy" />
+  ) : (
+    <div class="productCard-image"></div>
+  )}
+  <div class="productCard-body">
+    <h2 class="productCard-name">{product.name}</h2>
+    <p class="productCard-price">{product.price}</p>
+    <p class="productCard-availability">{describeAvailability(product)}</p>
+  </div>
+</a>

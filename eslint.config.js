@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 
 // Covers .ts and .tsx; .astro files are checked by `astro check` during the build.
 export default tseslint.config(
-  { ignores: ['dist', '.astro'] },
+  { ignores: ['dist', '.astro', '.netlify'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

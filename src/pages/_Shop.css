@@ -3,3 +3,20 @@
   flex-direction: column;
   gap: var(--space-lg);
 }
+
+.shopPage-products {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .shopPage-products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .shopPage-products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
