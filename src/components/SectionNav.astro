@@ -8,6 +8,7 @@ import './SectionNav.css';
 const SECTIONS = [
   { to: '/', label: 'Home', isWithin: (p: string) => p === '/' },
   { to: '/portfolio', label: 'Portfolio', isWithin: (p: string) => p.startsWith('/portfolio') || p.startsWith('/case-studies') },
+  { to: '/blog', label: 'Blog', isWithin: (p: string) => p.startsWith('/blog') },
   { to: '/about', label: 'About', isWithin: (p: string) => p.startsWith('/about') },
   { to: '/shop', label: 'Shop', isWithin: (p: string) => p.startsWith('/shop') },
 ];

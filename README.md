@@ -28,7 +28,8 @@ Needs the Node version in `.nvmrc` (`nvm use` picks it up).
 - `src/pages/`: one file per URL. Files starting with `_` are page styles, not pages.
 - `src/components/*.astro`: plain HTML at build time, no browser JavaScript.
 - `src/components/*.tsx`: React, for the parts that need interaction. Only `ContactButton` and `PortfolioBrowser` run in the browser.
-- `src/content/case-studies/*.mdx`: case studies. `draft: true` keeps one out of production, and `hideFromIndex: true` publishes it but leaves it off the portfolio page.
+- `src/content/case-studies/*.mdx`: case studies. `draft: true` keeps one out of production, and `hideFromIndex: true` publishes it but leaves it off the portfolio page and the blog list.
+- `src/content/blog/*.mdx`: blog posts. The filename becomes the URL. Copy `sample-post.mdx` to start one, put its pictures in `public/blog/<post name>/`, and remove `draft: true` to publish. `/blog` and `/rss.xml` list posts and case studies together, newest first.
 - `src/content/portfolio/projectlist.ts`: every other portfolio project.
 
 ### Modals

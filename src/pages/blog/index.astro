@@ -1,0 +1,19 @@
+---
+import BlogCard from '../../components/BlogCard.astro';
+import Layout from '../../components/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getBlogItems } from '../../lib/blog';
+import './_Blog.css';
+
+const items = await getBlogItems();
+---
+
+<Layout
+  title="From the Workshop | Meganopteryx Design"
+  description="Project write-ups and case studies from Megan Kossa's workshop: 3D printing, jewelry, design and more."
+>
+  <PageHeader title="From the Workshop" />
+  <div class="blogPage-list">
+    {items.map((item) => <BlogCard item={item} />)}
+  </div>
+</Layout>

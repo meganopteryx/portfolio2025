@@ -1,0 +1,29 @@
+---
+import type { BlogItem } from '../lib/blog';
+import { formatDate } from '../lib/formatDate';
+import Tag from './Tag';
+import './BlogCard.css';
+
+interface Props {
+  item: BlogItem;
+}
+
+const { title, date, summary, tags, coverImage, href, isCaseStudy } = Astro.props.item;
+---
+
+<a class="blogCard" href={href}>
+  {coverImage && <img class="blogCard-image" src={coverImage} alt="" loading="lazy" />}
+  <div class="blogCard-body">
+    <h2 class="blogCard-title">{title}</h2>
+    <p class="blogCard-meta">
+      <time datetime={date}>{formatDate(date)}</time>
+      {isCaseStudy && <span> · Case study</span>}
+    </p>
+    {summary && <p class="blogCard-summary">{summary}</p>}
+    {tags && tags.length > 0 && (
+      <div class="blogCard-tags">
+        {tags.map((tag) => <Tag>{tag}</Tag>)}
+      </div>
+    )}
+  </div>
+</a>

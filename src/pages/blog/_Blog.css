@@ -1,0 +1,6 @@
+.blogPage-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0;
+}

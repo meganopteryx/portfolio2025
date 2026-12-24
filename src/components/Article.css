@@ -1,8 +1,8 @@
-.caseHero {
+.article-hero {
   overflow-x: hidden;
 }
 
-.caseHero img {
+.article-hero img {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -12,13 +12,18 @@
   margin-top: var(--space-md);
 }
 
-.caseBody {
+.article-date {
+  display: block;
+  margin-top: var(--space-xs);
+}
+
+.article-body {
   margin-top: var(--space-md);
   overflow-x: hidden;
   word-wrap: break-word;
 }
 
-.summary {
+.article-summary {
   font-size: var(--text-lg);
   color: var(--blue-accent);
   line-height: var(--leading-body);

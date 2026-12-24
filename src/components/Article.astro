@@ -1,0 +1,35 @@
+---
+/* The whole page for one case study or blog post. */
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from './Layout.astro';
+import PageHeader from './PageHeader.astro';
+import ResponsiveImage from './mdx/ResponsiveImage.astro';
+import { formatDate } from '../lib/formatDate';
+import './Article.css';
+
+interface Props {
+  entry: CollectionEntry<'caseStudies'> | CollectionEntry<'blog'>;
+  /* For search results and link previews */
+  description: string;
+  showDate?: boolean;
+}
+
+const { entry, description, showDate = false } = Astro.props;
+const { title, date, summary, coverImage } = entry.data;
+const { Content } = await render(entry);
+
+// The page header has the h1, so bump any h1 in the content down a level
+const components = { h1: 'h2', img: ResponsiveImage };
+---
+
+<Layout title={`${title} | Meganopteryx Design`} description={description} image={coverImage}>
+  <PageHeader title={title} />
+  <header class="article-hero">
+    {showDate && <time class="article-date" datetime={date}>{formatDate(date)}</time>}
+    {coverImage && <img src={coverImage} alt={title} />}
+    {summary && <p class="article-summary">{summary}</p>}
+  </header>
+  <article class="article-body">
+    <Content components={components} />
+  </article>
+</Layout>

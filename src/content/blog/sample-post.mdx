@@ -1,0 +1,43 @@
+---
+title: "Sample Post"
+date: "2026-12-23"
+summary: "A draft that shows what a blog post can contain. It only appears on the dev server, so copy it to start a new post."
+tags: ["Sample"]
+coverImage: "/portfolio/amethyst-scarab/workspace.webp"
+draft: true
+---
+
+import Callout from '../../components/mdx/Callout.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import ResponsiveImage from '../../components/mdx/ResponsiveImage.astro';
+
+Everything above the `import` lines is the post's details. The post itself starts here, in Markdown. Leave a blank line between paragraphs, and use **bold**, *italics* and [links](/portfolio) as usual.
+
+## Headings start at two hashes
+
+The title at the top of the page is already the main heading, so sections start with `##` and smaller ones with `###`.
+
+- Bulleted lists work
+- So do numbered ones
+
+## Pictures beside text
+
+<Figure className="left" caption="The caption goes here.">
+  <ResponsiveImage src="/portfolio/amethyst-scarab/scarab-posed.webp" alt="A finished amethyst scarab" />
+</Figure>
+
+Add `className="left"` or `className="right"` to a figure and the text wraps around it. Leave it off and the picture gets a row to itself. Put a post's own pictures in `public/blog/` in a folder named after the post.
+
+<Callout variant="summary" title="Callouts sit beside the picture too:">
+  Use one for a takeaway or a warning. The other kinds are `tip` and `quote`.
+</Callout>
+
+<br className="clearfix" />
+
+### Starting below a picture
+
+The `clearfix` line break above this heading makes everything after it start below the picture.
+
+<Callout variant="quote" author="Someone quotable">
+  This is what a quote looks like.
+</Callout>

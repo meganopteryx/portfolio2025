@@ -1,0 +1,13 @@
+---
+import Article from '../../components/Article.astro';
+import { getPosts } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const entries = await getPosts();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Article entry={entry} description={entry.data.summary} showDate />
