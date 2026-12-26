@@ -118,12 +118,17 @@
 
 .productView-versions select {
   width: 100%;
-  padding: var(--space-sm);
+  /* The browser's own arrow sits against the edge, so this draws one with room around it */
+  appearance: none;
+  padding: var(--space-sm) var(--space-3xl) var(--space-sm) var(--space-md);
   border: 2px solid var(--light-text);
   border-radius: 8px;
-  background: var(--brand-card-bg);
+  background: var(--brand-card-bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right var(--space-md) center / 0.75rem;
   color: var(--light-text);
   font: inherit;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
