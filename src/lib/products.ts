@@ -44,8 +44,6 @@ export interface ProductVersion {
   price: string;
   availability: Availability;
   left?: number;
-  /* Set when it's in stock but can be made too */
-  priceToMake?: string;
   /* Positions of its photos in the product's list */
   photos: number[];
 }
@@ -146,40 +144,43 @@ function toProduct(
 
   const name = data.name ?? 'Untitled';
   const variations = (data.variations ?? []).filter((v) => !v.is_deleted);
-  // Optional: a variation named "Made to order" gives it a different price
-  const madeToOrder = variations.find((v) => isMadeToOrder(v));
-  const canBeMade = mode === 'made to order' || (mode === 'stocked' && madeToOrder !== undefined);
-  const regular = variations.filter((v) => !isMadeToOrder(v));
 
   const override = (v: SquareVariation) =>
     v.item_variation_data.location_overrides?.find((o) => o.location_id === locationId);
   const priceOf = (v: SquareVariation) => override(v)?.price_money ?? v.item_variation_data.price_money;
-  // No count means it was never stocked, so it isn't available
+  const isTracked = (v: SquareVariation) =>
+    override(v)?.track_inventory ?? v.item_variation_data.track_inventory ?? false;
   const stockOf = (v: SquareVariation) =>
     override(v)?.sold_out ? 0 : Math.max(0, Math.floor(counts.get(v.id) ?? 0));
-  const isInStock = (v: SquareVariation) => stockOf(v) > 0;
-  const pricedToMake = madeToOrder ? [madeToOrder] : regular;
+
+  // With stock tracking on, it's a finished piece that can sell out. With it off, it's made to order.
+  // A stocked item can offer that too, with a variation named "Made to order".
+  const versionAvailability = (v: SquareVariation): Availability => {
+    if (stockOf(v) > 0) return 'in-stock';
+    if (isNamedMadeToOrder(v) || (mode === 'made to order' && !isTracked(v))) return 'made-to-order';
+    return 'sold-out';
+  };
+  const withAvailability = (wanted: Availability) =>
+    variations.filter((v) => versionAvailability(v) === wanted);
+
+  const inStock = withAvailability('in-stock');
+  const makeable = mode === 'quote' ? [] : withAvailability('made-to-order');
 
   let availability: Availability;
   let priced: SquareVariation[];
   if (mode === 'quote') {
     availability = 'quote';
     priced = [];
-  } else if (regular.some(isInStock)) {
+  } else if (inStock.length > 0) {
     availability = 'in-stock';
-    priced = regular.filter(isInStock);
-  } else if (canBeMade) {
+    priced = inStock;
+  } else if (makeable.length > 0) {
     availability = 'made-to-order';
-    priced = pricedToMake;
+    priced = makeable;
   } else {
     availability = 'sold-out';
-    priced = regular;
+    priced = variations;
   }
-
-  const versionAvailability = (v: SquareVariation): Availability => {
-    if (isInStock(v)) return 'in-stock';
-    return canBeMade ? 'made-to-order' : 'sold-out';
-  };
 
   const photos = new Map<string, ProductPhoto>();
   const addPhotos = (ids: string[] = [], description: string) => {
@@ -189,7 +190,7 @@ function toProduct(
     }
   };
   addPhotos(data.image_ids, name);
-  for (const v of regular) {
+  for (const v of variations) {
     addPhotos(v.item_variation_data.image_ids, `${name}, ${v.item_variation_data.name}`);
   }
   const photoIds = [...photos.keys()];
@@ -203,30 +204,23 @@ function toProduct(
     photos: [...photos.values()],
     category: byId.get(data.categories?.[0]?.id ?? '')?.category_data?.name,
     availability,
-    left: availability === 'in-stock' ? regular.reduce((sum, v) => sum + stockOf(v), 0) : undefined,
+    left: availability === 'in-stock' ? inStock.reduce((sum, v) => sum + stockOf(v), 0) : undefined,
     price: priceRange(priced.map(priceOf)),
-    madeToOrder: canBeMade ? { price: priceRange(pricedToMake.map(priceOf)) } : undefined,
+    madeToOrder: makeable.length > 0 ? { price: priceRange(makeable.map(priceOf)) } : undefined,
     leadTime: readField(item, 'lead_time', selections),
     designCredit: parseCredit(readField(item, 'design_credit', selections)),
     versions:
-      regular.length > 1 && mode !== 'quote'
-        ? regular.map((v) => {
-            const versionStatus = versionAvailability(v);
-            // Out of stock, it costs the made-to-order price if there is one
-            const pricedAs = versionStatus === 'made-to-order' ? (madeToOrder ?? v) : v;
-            return {
-              id: v.id,
-              name: v.item_variation_data.name ?? '',
-              price: priceRange([priceOf(pricedAs)]),
-              availability: versionStatus,
-              left: stockOf(v) || undefined,
-              priceToMake:
-                canBeMade && versionStatus === 'in-stock' ? priceRange([priceOf(madeToOrder ?? v)]) : undefined,
-              photos: (v.item_variation_data.image_ids ?? [])
-                .map((id) => photoIds.indexOf(id))
-                .filter((index) => index >= 0),
-            };
-          })
+      variations.length > 1 && mode !== 'quote'
+        ? variations.map((v) => ({
+            id: v.id,
+            name: v.item_variation_data.name ?? '',
+            price: priceRange([priceOf(v)]),
+            availability: versionAvailability(v),
+            left: stockOf(v) || undefined,
+            photos: (v.item_variation_data.image_ids ?? [])
+              .map((id) => photoIds.indexOf(id))
+              .filter((index) => index >= 0),
+          }))
         : [],
     choices: (data.modifier_list_info ?? [])
       .filter((info) => info.enabled !== false)
@@ -248,7 +242,7 @@ function isForSaleHere(item: SquareObject, locationId: string): boolean {
   return item.present_at_all_locations !== false || !!item.present_at_location_ids?.includes(locationId);
 }
 
-function isMadeToOrder(variation: SquareVariation): boolean {
+function isNamedMadeToOrder(variation: SquareVariation): boolean {
   return variation.item_variation_data.name?.trim().toLowerCase() === 'made to order';
 }
 

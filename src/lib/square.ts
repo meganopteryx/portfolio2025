@@ -15,7 +15,13 @@ export interface SquareVariation {
     name?: string;
     price_money?: SquareMoney;
     image_ids?: string[];
-    location_overrides?: { location_id: string; price_money?: SquareMoney; sold_out?: boolean }[];
+    track_inventory?: boolean;
+    location_overrides?: {
+      location_id: string;
+      price_money?: SquareMoney;
+      track_inventory?: boolean;
+      sold_out?: boolean;
+    }[];
   };
 }
 

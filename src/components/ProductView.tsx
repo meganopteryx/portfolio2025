@@ -49,7 +49,6 @@ function View({
   const [picked, setPicked] = useState<Version>();
 
   const photo = photos[photoIndex];
-  const shown = picked ?? { price, status, priceToMake };
   // The versions list their own counts, so this keeps the total unless the picked one is out of stock
   const shownStatus = picked && picked.availability !== 'in-stock' ? picked.status : status;
   const subject = `Question about ${name}${picked ? ` (${picked.name})` : ''}`;
@@ -107,9 +106,9 @@ function View({
 
       <div className="productView-info">
         <div aria-live="polite">
-          <p className="productView-price">{shown.price}</p>
+          <p className="productView-price">{picked?.price ?? price}</p>
           <p className="productView-status">{shownStatus}</p>
-          {shown.priceToMake && <p>Can also be made to order: {shown.priceToMake}</p>}
+          {priceToMake && picked?.availability !== 'made-to-order' && <p>Can also be made to order: {priceToMake}</p>}
         </div>
         {leadTime && <p className="productView-leadTime">Made-to-order lead time: {leadTime}</p>}
         {description}

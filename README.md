@@ -36,6 +36,7 @@ Needs the Node version in `.nvmrc` (`nvm use` picks it up).
 - Products live in Square, not here. `/shop` and `/shop/<slug>` are built when someone visits, then cached by Netlify for about a minute.
 - Settings are in `.env` (copy `.env.example`). The token and location ID have to come from the same Square account, sandbox or production. With no keys, `npm run dev` shows made-up products and the live site shows none.
 - `src/lib/square.ts` talks to Square, `products.ts` works out prices and availability, and `savedProducts.ts` keeps the last list for when Square is down.
+- Stock tracking in Square decides what happens at zero. With it on, a variation sells out. With it off, it's made to order, if the item's Website mode is "Made to order". A variation named "Made to order" always is.
 - `node --env-file=.env scripts/square-setup.mjs` creates the custom fields in a Square account. Add `--samples` for sample products (sandbox only).
 
 ### Modals

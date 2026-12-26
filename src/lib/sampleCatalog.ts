@@ -4,9 +4,19 @@ import type { SquareCatalog, SquareObject, SquareVariation } from './square';
 
 const usd = (dollars: number) => ({ amount: dollars * 100, currency: 'USD' });
 
+/* These have stock tracking on. Anything else is made to order, if its item can be. */
+const counts = new Map([
+  ['EARRINGS-V', 1],
+  ['DRAGON-SMALL', 4],
+  ['DRAGON-LARGE', 0],
+  ['TRAY-V', 3],
+  ['TRAY-OLD', 0],
+  ['NECKLACE-V', 0],
+]);
+
 const variation = (id: string, name: string, dollars: number, image_ids?: string[]): SquareVariation => ({
   id,
-  item_variation_data: { name, price_money: usd(dollars), image_ids },
+  item_variation_data: { name, price_money: usd(dollars), image_ids, track_inventory: counts.has(id) },
 });
 
 const image = (id: string, url: string, caption?: string): SquareObject => ({
@@ -38,14 +48,7 @@ const text = (plain: string) => ({
 
 export const sampleCatalog: SquareCatalog = {
   locationId: 'SAMPLE',
-  counts: new Map([
-    ['EARRINGS-V', 1],
-    ['DRAGON-SMALL', 4],
-    ['DRAGON-LARGE', 0],
-    ['COIN-V', 0],
-    ['TRAY-V', 3],
-    ['NECKLACE-V', 0],
-  ]),
+  counts,
   objects: [
     {
       type: 'CUSTOM_ATTRIBUTE_DEFINITION',
@@ -95,7 +98,7 @@ export const sampleCatalog: SquareCatalog = {
         'Based on [Sample Dragon](https://example.com/dragon) by Sample Designer, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resized.',
     }, {
       name: 'Sample Articulated Dragon',
-      ...text('Two sizes. The small one is in stock, and the large one is made to order. Each has its own photo.'),
+      ...text('Two sizes with their own photos. The small one is in stock, the large one sold out, and either can be made to order.'),
       image_ids: ['IMG-WORKSPACE'],
       categories: [{ id: 'PRINTS' }],
       modifier_list_info: [{ modifier_list_id: 'COLOR' }],
@@ -107,7 +110,7 @@ export const sampleCatalog: SquareCatalog = {
     }),
     item('COIN', { mode: 'mto', slug: 'sample-coin', leadTime: 'About 1 week' }, {
       name: 'Sample Coin With a Rather Long Product Name',
-      ...text('Out of stock, so it switched to made to order by itself.'),
+      ...text('Always made to order.'),
       image_ids: ['IMG-COIN', 'IMG-COIN-HAND'],
       categories: [{ id: 'PRINTS' }],
       modifier_list_info: [{ modifier_list_id: 'COLOR' }],
@@ -115,10 +118,14 @@ export const sampleCatalog: SquareCatalog = {
     }),
     item('TRAY', { mode: 'mto', leadTime: 'About 1 week' }, {
       name: 'Sample Dice Tray',
-      ...text('Three in stock, and more can be made to order.'),
+      ...text('Three in stock, one style sold out, and more can be made to order.'),
       categories: [{ id: 'PRINTS' }],
       modifier_list_info: [{ modifier_list_id: 'COLOR' }],
-      variations: [variation('TRAY-V', 'Regular', 20)],
+      variations: [
+        variation('TRAY-V', 'Teal', 20),
+        variation('TRAY-OLD', 'Black', 20),
+        variation('TRAY-MTO', 'Any color', 25),
+      ],
     }),
     item('NECKLACE', { mode: 'stocked' }, {
       name: 'Sample Scarab Necklace',
