@@ -53,6 +53,7 @@
   --brand-highlight: #3e656d;
   --brand-card-bg-hover: #141617;
   --light-text: #ffffff;
+  --muted-text: #b4bec8; /* Quieter details: credits, captions, lead times */
   --brand-glow: rgba(159 176 199 / 0.5);
   --brand-card-bg: #191e24;
   --teal-grey: #6d866c;

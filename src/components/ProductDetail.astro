@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const { name, price, descriptionHtml, descriptionText, madeToOrder, leadTime, choices } = product;
+const { name, price, descriptionHtml, descriptionText, madeToOrder, leadTime, designCredit, choices } = product;
 
 const photos = product.photos.map((photo) => ({
   ...photo,
@@ -18,7 +18,11 @@ const photos = product.photos.map((photo) => ({
   large: photoUrl(photo.url, 1060),
   full: photoUrl(photo.url, 1600),
 }));
-const versions = product.versions.map((v) => ({ ...v, status: describeAvailability(v) }));
+const versions = product.versions.map((v) => ({
+  ...v,
+  status: describeAvailability(v),
+  group: describeAvailability({ availability: v.availability }),
+}));
 ---
 
 <Layout
@@ -37,14 +41,26 @@ const versions = product.versions.map((v) => ({ ...v, status: describeAvailabili
     photos={photos}
     versions={versions}
   >
-    <div slot="description" set:html={descriptionHtml} />
+    <div slot="description">
+      <Fragment set:html={descriptionHtml} />
+      {designCredit && (
+        <p class="productView-credit">
+          {designCredit.map(({ text, url }) => (url ? <a href={url} target="_blank" rel="noreferrer">{text}</a> : text))}
+        </p>
+      )}
+    </div>
 
     {madeToOrder && choices.length > 0 && (
       <>
         <h2>Made-to-order choices</h2>
-        <ul>
-          {choices.map((choice) => <li>{choice.name}: {choice.options.join(', ')}</li>)}
-        </ul>
+        {choices.map((choice) => (
+          <>
+            <h3>{choice.name}</h3>
+            <ul class="productView-options">
+              {choice.options.map((option) => <li>{option}</li>)}
+            </ul>
+          </>
+        ))}
       </>
     )}
   </ProductView>

@@ -16,14 +16,25 @@ const availabilityLabel: Record<Availability, string> = {
   quote: 'Custom quote',
 };
 
-/** What visitors read, e.g. "In stock, 3 left". */
-export function describeAvailability({ availability, left }: Pick<Product, 'availability' | 'left'>): string {
-  return availabilityLabel[availability] + (left ? `, ${left} left` : '');
+/** What visitors read, e.g. "In stock, 3 left", or "3 left in total" for a product with versions. */
+export function describeAvailability({
+  availability,
+  left,
+  versions = [],
+}: Pick<Product, 'availability' | 'left'> & Partial<Pick<Product, 'versions'>>): string {
+  const total = versions.length > 0 ? ' in total' : '';
+  return availabilityLabel[availability] + (left ? `, ${left} left${total}` : '');
 }
 
 export interface ProductPhoto {
   url: string;
   alt: string;
+}
+
+/* A piece of a credit line. Parts with a url are links. */
+export interface CreditPart {
+  text: string;
+  url?: string;
 }
 
 /* A size, color, style and so on */
@@ -50,12 +61,14 @@ export interface Product {
   /* The item's first Square category. Not shown yet; here for grouping or filtering later. */
   category?: string;
   availability: Availability;
-  /* How many are in stock. Missing when there are several versions, which each have their own. */
+  /* How many are in stock, counting every version */
   left?: number;
   price: string;
   /* Missing when it can't be made to order. Can be set while it's in stock too. */
   madeToOrder?: { price: string };
   leadTime?: string;
+  /* Who designed it, and the license. Missing for original designs. */
+  designCredit?: CreditPart[];
   /* Empty when there's only one version. */
   versions: ProductVersion[];
   /* Choices for made-to-order items, e.g. Color: Red, Blue */
@@ -190,10 +203,11 @@ function toProduct(
     photos: [...photos.values()],
     category: byId.get(data.categories?.[0]?.id ?? '')?.category_data?.name,
     availability,
-    left: availability === 'in-stock' && regular.length === 1 ? stockOf(regular[0]) : undefined,
+    left: availability === 'in-stock' ? regular.reduce((sum, v) => sum + stockOf(v), 0) : undefined,
     price: priceRange(priced.map(priceOf)),
     madeToOrder: canBeMade ? { price: priceRange(pricedToMake.map(priceOf)) } : undefined,
     leadTime: readField(item, 'lead_time', selections),
+    designCredit: parseCredit(readField(item, 'design_credit', selections)),
     versions:
       regular.length > 1 && mode !== 'quote'
         ? regular.map((v) => {
@@ -244,6 +258,16 @@ function readField(item: SquareObject, key: string, selections: Map<string, stri
     ([fieldKey]) => fieldKey.split(':').pop() === key,
   )?.[1];
   return field?.string_value?.trim() || selections.get(field?.selection_uid_values?.[0] ?? '');
+}
+
+/** Splits a credit line into plain text and links, which are written [text](https://...). */
+function parseCredit(credit: string | undefined): CreditPart[] | undefined {
+  // Splitting on two groups gives: text, link text, url, text, link text, url, text...
+  const pieces = credit?.split(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/);
+  return pieces?.flatMap((text, i) => {
+    if (i % 3 === 2 || !text) return [];
+    return [i % 3 === 1 ? { text, url: pieces[i + 1] } : { text }];
+  });
 }
 
 function priceRange(prices: (SquareMoney | undefined)[]): string {

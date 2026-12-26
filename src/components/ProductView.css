@@ -56,7 +56,7 @@
 
 .productView-photo:focus-visible,
 .productView-thumbnail:focus-visible,
-.productView-version:has(:focus-visible) {
+.productView-versions select:focus-visible {
   outline: 2px solid var(--blue-accent);
   outline-offset: 2px;
 }
@@ -68,6 +68,11 @@
 .productView-info h2 {
   margin-left: 0;
   font-size: var(--text-lg);
+}
+
+.productView-info h3 {
+  margin-left: 0;
+  font-size: var(--text-md);
 }
 
 .productView-info .btn {
@@ -85,47 +90,55 @@
   color: var(--blue-accent);
 }
 
-.productView-versions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  min-width: 0;
-  margin: var(--space-lg) 0;
-  padding: 0;
-  border: 0;
+.productView-leadTime,
+.productView-credit {
+  color: var(--muted-text);
 }
 
-.productView-versions legend {
+.productView-credit {
+  font-size: var(--text-sm);
+}
+
+/* The link blue is too close to the grey to stand out without an underline */
+.productView-credit a {
+  text-decoration: underline;
+}
+
+.productView-versions {
+  display: block;
+  margin: var(--space-lg) 0;
+}
+
+.productView-versions span {
+  display: block;
   margin-bottom: var(--space-xs);
-  padding: 0;
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);
 }
 
-.productView-version {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-xs) var(--space-sm);
+.productView-versions select {
+  width: 100%;
+  padding: var(--space-sm);
   border: 2px solid var(--light-text);
   border-radius: 8px;
   background: var(--brand-card-bg);
+  color: var(--light-text);
+  font: inherit;
   cursor: pointer;
 }
 
-.productView-version:hover,
-.productView-version:has(:checked) {
+.productView-versions select:hover {
   border-color: var(--blue-accent);
 }
 
-.productView-version:has(:checked) {
-  background: color-mix(in srgb, var(--blue-accent) 20%, var(--brand-card-bg));
+/* As many columns as fit, since some lists are long */
+.productView-options {
+  columns: 13rem;
 }
 
-/* The whole box is the button, so the radio itself stays out of sight */
-.productView-version input {
-  position: absolute;
-  opacity: 0;
+.productView-options li {
+  margin-top: 0; /* so the columns line up */
+  break-inside: avoid;
 }
 
 @media (min-width: 768px) {

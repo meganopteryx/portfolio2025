@@ -17,7 +17,7 @@ const { caption, credit, className, align = 'center' } = Astro.props;
     <figcaption class="figure-caption">
       {caption && <span>{caption}</span>}
       {caption && credit && <span> </span>}
-      {credit && <span class="figure-credit">({credit})</span>}
+      {credit && <span>({credit})</span>}
     </figcaption>
   )}
 </figure>

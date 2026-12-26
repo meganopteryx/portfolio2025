@@ -7,6 +7,9 @@ import { ModalProvider } from './modal/ModalContext';
 import useModal from './modal/useModal';
 import './ProductView.css';
 
+/* group is the dropdown heading it goes under, e.g. "Made to order" */
+type Version = ProductVersion & { status: string; group: string };
+
 export interface ProductViewProps {
   name: string;
   /* What to show until a version is picked */
@@ -16,7 +19,7 @@ export interface ProductViewProps {
   priceToMake?: string;
   leadTime?: string;
   photos: (ProductPhoto & { thumbnail: string; large: string; full: string })[];
-  versions: (ProductVersion & { status: string })[];
+  versions: Version[];
   /* Slots, already built as HTML */
   description?: ReactNode;
   children?: ReactNode;
@@ -43,15 +46,21 @@ function View({
 }: ProductViewProps) {
   const { openModal } = useModal();
   const [photoIndex, setPhotoIndex] = useState(0);
-  const [picked, setPicked] = useState<ProductVersion & { status: string }>();
+  const [picked, setPicked] = useState<Version>();
 
   const photo = photos[photoIndex];
   const shown = picked ?? { price, status, priceToMake };
+  // The versions list their own counts, so this keeps the total unless the picked one is out of stock
+  const shownStatus = picked && picked.availability !== 'in-stock' ? picked.status : status;
   const subject = `Question about ${name}${picked ? ` (${picked.name})` : ''}`;
 
-  const pickVersion = (version: (typeof versions)[number]) => {
+  const versionGroups = (['in-stock', 'made-to-order', 'sold-out'] as const)
+    .map((availability) => versions.filter((version) => version.availability === availability))
+    .filter((group) => group.length > 0);
+
+  const pickVersion = (version: Version | undefined) => {
     setPicked(version);
-    setPhotoIndex(version.photos[0] ?? 0);
+    setPhotoIndex(version?.photos[0] ?? 0);
   };
 
   const pickPhoto = (index: number) => {
@@ -99,30 +108,32 @@ function View({
       <div className="productView-info">
         <div aria-live="polite">
           <p className="productView-price">{shown.price}</p>
-          <p className="productView-status">{shown.status}</p>
+          <p className="productView-status">{shownStatus}</p>
           {shown.priceToMake && <p>Can also be made to order: {shown.priceToMake}</p>}
         </div>
-        {leadTime && <p>Made-to-order lead time: {leadTime}</p>}
+        {leadTime && <p className="productView-leadTime">Made-to-order lead time: {leadTime}</p>}
         {description}
 
         {versions.length > 0 && (
-          <fieldset className="productView-versions">
-            <legend>Choose one</legend>
-            {versions.map((version) => (
-              <label key={version.id} className="productView-version">
-                <input
-                  type="radio"
-                  name="version"
-                  checked={picked?.id === version.id}
-                  onChange={() => pickVersion(version)}
-                />
-                <span>{version.name}</span>
-                <small>
-                  {version.price}, {version.status.toLowerCase()}
-                </small>
-              </label>
-            ))}
-          </fieldset>
+          <label className="productView-versions">
+            <span>Choose one</span>
+            <select
+              value={picked?.id ?? ''}
+              onChange={(event) => pickVersion(versions.find(({ id }) => id === event.target.value))}
+            >
+              <option value="">Select an option</option>
+              {versionGroups.map((group) => (
+                <optgroup key={group[0].availability} label={group[0].group}>
+                  {group.map((version) => (
+                    <option key={version.id} value={version.id}>
+                      {version.name}, {version.price}
+                      {version.left ? `, ${version.left} left` : ''}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
         )}
 
         {children}

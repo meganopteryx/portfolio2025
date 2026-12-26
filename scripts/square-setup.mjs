@@ -50,6 +50,12 @@ async function createFields() {
       description: 'For made-to-order items, such as 1 to 2 weeks.',
       type: 'STRING',
     },
+    {
+      key: 'design_credit',
+      name: 'Design credit',
+      description: 'For designs by other people. Links: Based on [Name](https://...) by Designer, [CC BY 4.0](https://...).',
+      type: 'STRING',
+    },
     // The site doesn't read these two yet; they're for the made-to-order popup
     {
       key: 'color_parts',

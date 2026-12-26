@@ -17,7 +17,7 @@ const image = (id: string, url: string, caption?: string): SquareObject => ({
 
 const item = (
   id: string,
-  fields: { mode?: string; slug?: string; leadTime?: string },
+  fields: { mode?: string; slug?: string; leadTime?: string; credit?: string },
   data: NonNullable<SquareObject['item_data']>,
 ): SquareObject => ({
   type: 'ITEM',
@@ -26,6 +26,7 @@ const item = (
     ...(fields.mode ? { website_mode: { selection_uid_values: [fields.mode] } } : {}),
     ...(fields.slug ? { website_slug: { string_value: fields.slug } } : {}),
     ...(fields.leadTime ? { lead_time: { string_value: fields.leadTime } } : {}),
+    ...(fields.credit ? { design_credit: { string_value: fields.credit } } : {}),
   },
   item_data: data,
 });
@@ -87,7 +88,12 @@ export const sampleCatalog: SquareCatalog = {
       categories: [{ id: 'JEWELRY' }],
       variations: [variation('EARRINGS-V', 'Regular', 28)],
     }),
-    item('DRAGON', { mode: 'stocked', leadTime: '1 to 2 weeks' }, {
+    item('DRAGON', {
+      mode: 'stocked',
+      leadTime: '1 to 2 weeks',
+      credit:
+        'Based on [Sample Dragon](https://example.com/dragon) by Sample Designer, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resized.',
+    }, {
       name: 'Sample Articulated Dragon',
       ...text('Two sizes. The small one is in stock, and the large one is made to order. Each has its own photo.'),
       image_ids: ['IMG-WORKSPACE'],

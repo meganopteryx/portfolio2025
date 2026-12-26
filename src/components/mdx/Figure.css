@@ -27,14 +27,9 @@ br.clearfix {
 .figure-caption {
   margin-top: var(--space-xs);
   font-size: var(--text-sm);
-  color: var(--blue-accent);
+  color: var(--muted-text);
   line-height: var(--leading-snug);
   font-style: italic;
-}
-
-.figure-credit {
-  color: var(--blue-accent);
-  opacity: 0.75;
 }
 
 @media (min-width: 768px) {

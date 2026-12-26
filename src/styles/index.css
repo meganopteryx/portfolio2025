@@ -178,7 +178,7 @@ code {
    components, so these style MDX code blocks. No case study uses one yet. */
 pre {
   background: var(--dark-bg);
-  color: #c9d1d9; /* TODO: no close brand var for this muted code-text grey — flagged for Megan */
+  color: var(--muted-text);
   border-radius: 10px;
   padding: var(--space-md);
   overflow-x: auto;

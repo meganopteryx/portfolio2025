@@ -101,6 +101,7 @@
   font-size: var(--text-xs);
   font-style: italic;
   text-align: center;
+  color: var(--muted-text);
 }
 
 .lightbox-counter {
