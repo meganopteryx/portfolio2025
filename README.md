@@ -36,8 +36,18 @@ Needs the Node version in `.nvmrc` (`nvm use` picks it up).
 - Products live in Square, not here. `/shop` and `/shop/<slug>` are built when someone visits, then cached by Netlify for about a minute.
 - Settings are in `.env` (copy `.env.example`). The token and location ID have to come from the same Square account, sandbox or production. With no keys, `npm run dev` shows made-up products and the live site shows none.
 - `src/lib/square.ts` talks to Square, `products.ts` works out prices and availability, and `savedProducts.ts` keeps the last list for when Square is down.
-- Stock tracking in Square decides what happens at zero. With it on, a variation sells out. With it off, it's made to order, if the item's Website mode is "Made to order". A variation named "Made to order" always is.
 - `node --env-file=.env scripts/square-setup.mjs` creates the custom fields in a Square account. Add `--samples` for sample products (sandbox only).
+
+#### Setting up products in Square
+
+- **Website mode** is Stocked, Made to order or Quote. Blank keeps the item off the site.
+- **Stock tracking** is set on each variation and decides what happens at zero. On, it sells out. Off, it's made to order, if the item's Website mode is "Made to order". A variation named exactly "Made to order" always is.
+- **Variations** become the "Choose one" dropdown, grouped by availability. A photo on a variation shows when it's picked.
+- **Modifier sets** are listed under "Made-to-order choices", with any extra charge. They only show when the item can be made to order. Every option in a set shows, even one hidden from online ordering in Square.
+- **Lead time** shows as typed, also only when the item can be made to order.
+- **Design credit** shows under the description, for designs by other people. Write links as `[text](https://...)`. No other Markdown works there.
+- **Website slug** sets the end of the page's address. Blank uses the item's name.
+- **Color parts** and **Customization fee** aren't used yet.
 
 ### Modals
 
