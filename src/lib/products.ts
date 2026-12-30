@@ -16,14 +16,9 @@ const availabilityLabel: Record<Availability, string> = {
   quote: 'Custom quote',
 };
 
-/** What visitors read, e.g. "In stock, 3 left", or "3 left in total" for a product with versions. */
-export function describeAvailability({
-  availability,
-  left,
-  versions = [],
-}: Pick<Product, 'availability' | 'left'> & Partial<Pick<Product, 'versions'>>): string {
-  const total = versions.length > 0 ? ' in total' : '';
-  return availabilityLabel[availability] + (left ? `, ${left} left${total}` : '');
+/** What visitors read, e.g. "3 in stock" or "Made to order". */
+export function describeAvailability({ availability, left }: Pick<Product, 'availability' | 'left'>): string {
+  return left ? `${left} in stock` : availabilityLabel[availability];
 }
 
 export interface ProductPhoto {

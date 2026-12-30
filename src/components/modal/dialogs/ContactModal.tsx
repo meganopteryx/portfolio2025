@@ -15,7 +15,7 @@ const ContactModal: React.FC = () => {
                 <li><a href="https://www.twitch.tv/meganopteryx">Twitch (for the occasional stream)</a></li>
                 <li><a href="https://www.linkedin.com/in/megan-kossa-a0a4351">LinkedIn</a></li>
                 <li>Discord @Meganopteryx</li>
-                <li><a href="mailto:meganopteryx+website@gmail.com">Email</a></li>
+                <li><a href="mailto:meganopteryx+website@gmail.com" target="_blank" rel="noreferrer">Email</a></li>
             </ul>
     </div>
   );

@@ -12,7 +12,7 @@ const photo = product.photos[0];
 
 <a class="productCard" href={`/shop/${product.slug}`}>
   {photo ? (
-    <img class="productCard-image" src={photoUrl(photo.url, 720)} alt="" loading="lazy" />
+    <img class="productCard-image" src={photoUrl(photo.url, 500)} alt="" loading="lazy" />
   ) : (
     <div class="productCard-image"></div>
   )}

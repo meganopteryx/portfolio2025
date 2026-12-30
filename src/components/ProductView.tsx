@@ -49,8 +49,6 @@ function View({
   const [picked, setPicked] = useState<Version>();
 
   const photo = photos[photoIndex];
-  // The versions list their own counts, so this keeps the total unless the picked one is out of stock
-  const shownStatus = picked && picked.availability !== 'in-stock' ? picked.status : status;
   const subject = `Question about ${name}${picked ? ` (${picked.name})` : ''}`;
 
   const versionGroups = (['in-stock', 'made-to-order', 'sold-out'] as const)
@@ -107,7 +105,7 @@ function View({
       <div className="productView-info">
         <div aria-live="polite">
           <p className="productView-price">{picked?.price ?? price}</p>
-          <p className="productView-status">{shownStatus}</p>
+          <p className="productView-status">{picked?.status ?? status}</p>
           {priceToMake && picked?.availability !== 'made-to-order' && <p>Can also be made to order: {priceToMake}</p>}
         </div>
         {leadTime && <p className="productView-leadTime">Made-to-order lead time: {leadTime}</p>}
@@ -126,7 +124,7 @@ function View({
                   {group.map((version) => (
                     <option key={version.id} value={version.id}>
                       {version.name}, {version.price}
-                      {version.left ? `, ${version.left} left` : ''}
+                      {version.left ? `, ${version.status}` : ''}
                     </option>
                   ))}
                 </optgroup>
@@ -140,6 +138,8 @@ function View({
         <Button
           variant="primary"
           href={`mailto:meganopteryx@gmail.com?subject=${encodeURIComponent(subject)}`}
+          target="_blank"
+          rel="noreferrer"
         >
           Ask about this
         </Button>

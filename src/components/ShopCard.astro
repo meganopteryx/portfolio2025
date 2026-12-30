@@ -34,7 +34,7 @@ const imageStyle = {
     <p class="shopCard-title">{title}</p>
     <p class="shopCard-description">{description}</p>
     {cta && (
-      <Button variant="primary" href={cta.href}>{cta.label}</Button>
+      <Button variant="primary" href={cta.href} target="_blank" rel="noreferrer">{cta.label}</Button>
     )}
   </div>
 </Wrapper>

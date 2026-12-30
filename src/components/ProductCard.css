@@ -1,4 +1,4 @@
-/* Same look as PortfolioCard and ShopCard. */
+/* Same look as PortfolioCard and ShopCard, but smaller so more fit on a page. */
 .productCard {
   display: flex;
   flex-direction: column;
@@ -23,7 +23,7 @@
 .productCard-image {
   display: block;
   width: 100%;
-  height: 220px;
+  aspect-ratio: 1;
   object-fit: cover;
   background: var(--dark-bg); /* shows while loading, or when there's no photo */
 }
@@ -32,17 +32,19 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  padding: var(--space-lg);
+  padding: var(--space-sm);
+  overflow-wrap: break-word;
 }
 
 .productCard-name {
   margin: 0;
-  font-size: var(--text-xl);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
 }
 
 .productCard-price {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
 }
 
 .productCard-availability {
