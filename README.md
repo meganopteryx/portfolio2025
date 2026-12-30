@@ -27,9 +27,10 @@ Needs the Node version in `.nvmrc` (`nvm use` picks it up).
 
 - `src/pages/`: one file per URL. Files starting with `_` are page styles, not pages.
 - `src/components/*.astro`: plain HTML at build time, no browser JavaScript.
-- `src/components/*.tsx`: React, for the parts that need interaction. Only `ContactButton` and `PortfolioBrowser` run in the browser.
+- `src/components/*.tsx`: React, for the parts that need interaction. Only `ContactButton`, `PortfolioBrowser` and `ProductView` run in the browser.
 - `src/content/case-studies/*.mdx`: case studies. `draft: true` keeps one out of production, and `hideFromIndex: true` publishes it but leaves it off the portfolio page.
 - `src/content/portfolio/projectlist.ts`: every other portfolio project.
+- **External and email links open in a new tab.** Give them `target="_blank" rel="noreferrer"`. In MDX, write them as `<a>` tags, because Markdown links open in the same tab. Links within the site stay in the same tab.
 
 ### Shop
 
