@@ -19,10 +19,18 @@ const variation = (id: string, name: string, dollars: number, image_ids?: string
   item_variation_data: { name, price_money: usd(dollars), image_ids, track_inventory: counts.has(id) },
 });
 
-const image = (id: string, url: string, caption?: string): SquareObject => ({
+/* A labeled gradient, so nobody mistakes it for a real product */
+const image = (id: string, label: string, from: string, to: string): SquareObject => ({
   type: 'IMAGE',
   id,
-  image_data: { url, caption },
+  image_data: {
+    url:
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><linearGradient id="g" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient><rect width="1200" height="900" fill="url(#g)"/><text x="600" y="475" font-family="sans-serif" font-size="80" fill="#fff" text-anchor="middle">${label}</text></svg>`,
+      ),
+    caption: `Placeholder: ${label}`,
+  },
 });
 
 const item = (
@@ -77,13 +85,14 @@ export const sampleCatalog: SquareCatalog = {
         ],
       },
     },
-    image('IMG-EARRINGS', '/portfolio/amethyst-scarab/earrings.webp', 'A pair of scarab earrings'),
-    image('IMG-SCARAB', '/portfolio/amethyst-scarab/amethyst-scarab-final.webp', 'A finished scarab necklace'),
-    image('IMG-WORKSPACE', '/portfolio/amethyst-scarab/workspace.webp', 'The necklace being assembled on a workbench'),
-    image('IMG-SMALL', '/case-studies/business-coin/cover.webp', 'The small version'),
-    image('IMG-LARGE', '/portfolio/amethyst-scarab/scarab-posed.webp'),
-    image('IMG-COIN', '/case-studies/business-coin/cover.webp', 'Round printed coins in teal and coral'),
-    image('IMG-COIN-HAND', '/case-studies/business-coin/PXL_20250910_190038694.webp'),
+    image('IMG-EARRINGS', 'Earrings', '#5b2a86', '#c86b98'),
+    image('IMG-SCARAB', 'Necklace', '#7a4b00', '#c79a3b'),
+    image('IMG-WORKSPACE', 'Dragon', '#17324d', '#3e8e9e'),
+    image('IMG-SMALL', 'Small', '#0f5c4a', '#3f9e6d'),
+    image('IMG-LARGE', 'Large', '#7a1f3d', '#c4574e'),
+    image('IMG-COIN', 'Coin front', '#26408b', '#5c7fd6'),
+    image('IMG-COIN-HAND', 'Coin back', '#4a4e69', '#8a8fa8'),
+    image('IMG-LOGO', 'Logo', '#2f3e46', '#6d866c'),
     item('EARRINGS', { mode: 'stocked' }, {
       name: 'Sample Scarab Earrings',
       ...text('In stock, one version, never made to order.'),
@@ -130,14 +139,14 @@ export const sampleCatalog: SquareCatalog = {
     item('NECKLACE', { mode: 'stocked' }, {
       name: 'Sample Scarab Necklace',
       ...text('One of a kind and already sold.'),
-      image_ids: ['IMG-SCARAB', 'IMG-WORKSPACE'],
+      image_ids: ['IMG-SCARAB'],
       categories: [{ id: 'JEWELRY' }],
       variations: [variation('NECKLACE-V', 'Regular', 65)],
     }),
     item('LOGO', { mode: 'quote' }, {
       name: 'Sample Custom Logo Print',
       ...text('Needs a quote, so there is no price.'),
-      image_ids: ['IMG-COIN-HAND'],
+      image_ids: ['IMG-LOGO'],
       variations: [variation('LOGO-V', 'Regular', 0)],
     }),
     item('HIDDEN', {}, {

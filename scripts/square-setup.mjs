@@ -4,8 +4,6 @@
    node --env-file=.env scripts/square-setup.mjs --samples  also adds sample products (sandbox only)
 */
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { basename } from 'node:path';
 
 const { SQUARE_ENVIRONMENT, SQUARE_ACCESS_TOKEN, SQUARE_LOCATION_ID } = process.env;
 const isSandbox = SQUARE_ENVIRONMENT === 'sandbox';
@@ -200,10 +198,10 @@ async function createSamples(fields) {
 }
 
 async function uploadPhoto(ownerId, { url, caption }) {
-  // Square doesn't take .webp, so convert (sharp comes with Astro)
+  // The sample photos are SVG, which Square doesn't take, so convert (sharp comes with Astro)
   const { default: sharp } = await import('sharp');
-  const file = await sharp(await readFile(new URL(`../public${url}`, import.meta.url))).jpeg().toBuffer();
-  const name = basename(url, '.webp');
+  const file = await sharp(Buffer.from(decodeURIComponent(url.slice(url.indexOf(',') + 1)))).jpeg().toBuffer();
+  const name = caption.replace('Placeholder: ', '');
   const form = new FormData();
   form.append(
     'request',
