@@ -38,6 +38,7 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 | PLA Silk | Blue/Green | Eryone PLA Silk B/G |
 | PLA Silk | Rose/Sky/Green | Brand unknown |
 | PLA Silk | RGB | OVV3D PLA Silk RGB |
+| PLA Silk | Mystic RGB | eSun PLA Silk Mystic RGB |
 | PLA Glow | Orange | Bambu PLA Glow Orange |
 | PLA Glow | Green | Elegoo PLA Glow Green |
 | PLA Glow | Blue | Overture Easy PLA Glow Blue |
@@ -58,7 +59,6 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 
 | Type | Color | Filament | Why |
 | --- | --- | --- | --- |
-| PLA Silk | Mystic RGB | eSun PLA Silk Mystic RGB | Not decided. Has a swatch |
 | PLA Glow | Gradient Rainbow | OVV3D PLA Glow Gradient Rainbow | Left out for now. Photographed, no swatch made |
 | PLA+ | Sunset Gradient | Overture PLA Professional | Left out for now. The gradient is too long for a Benchy |
 | TPU | Black | | No photo |
