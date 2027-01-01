@@ -23,7 +23,7 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 | PLA Magenta | Overture Easy PLA Magenta |
 | PLA Matte Black | Overture PLA Matte Black |
 | PLA Matte Colorful Mist | Ziro PLA Matte Colorful Mist |
-| PLA Matte Milky White | 3DHojor Matte PLA Milky White |
+| PLA Matte White | 3DHojor Matte PLA Milky White |
 | PLA Matte Red/Blue/Yellow | OVV3D PLA Matte R/B/Y |
 | PLA Purple | Eryone PLA Basic Purple |
 | PLA Sedimentary Rock | Overture PLA Rock Sedimentary |
