@@ -4,7 +4,7 @@ Every filament color Megan offers, from the Benchy photo list of Dec 30, 2026. T
 
 In Square, each row is one option named by type and color, such as `PLA+ Black`. Brands stay out of the names, so a similar filament from another brand can replace one.
 
-Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where the color has `/`.
+Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where the color has `/`. The two gradients change color too slowly for a Benchy, so their swatches are drawn from the filament's colors.
 
 ## In stock
 
@@ -42,6 +42,7 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 | PLA Glow | Orange | Bambu PLA Glow Orange |
 | PLA Glow | Green | Elegoo PLA Glow Green |
 | PLA Glow | Blue | Overture Easy PLA Glow Blue |
+| PLA Glow | Gradient Rainbow | OVV3D PLA Glow Gradient Rainbow |
 | PLA+ | Fire Engine Red | eSun PLA+ Fire Engine Red |
 | PLA+ | Orange | Overture PLA+ Orange |
 | PLA+ | Green | Overture PLA+ Green |
@@ -51,6 +52,7 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 | PLA+ | White | eSun PLA+ White |
 | PLA+ | Gray | eSun PLA+ Gray |
 | PLA+ | Black | Overture PLA+ Black |
+| PLA+ | Sunset Gradient | Overture PLA Professional Sunset Rainbow |
 | PETG | Translucent Purple | IEMAI PETG Translucent Purple |
 | PETG | Clear | Overture PETG Clear |
 | PETG | Space Gray | Overture PETG Space Gray |
@@ -59,8 +61,6 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 
 | Type | Color | Filament | Why |
 | --- | --- | --- | --- |
-| PLA Glow | Gradient Rainbow | OVV3D PLA Glow Gradient Rainbow | Left out for now. Photographed, no swatch made |
-| PLA+ | Sunset Gradient | Overture PLA Professional | Left out for now. The gradient is too long for a Benchy |
 | TPU | Black | | No photo |
 
 ## Out of stock
