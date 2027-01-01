@@ -21,10 +21,6 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 | PLA Glow Orange | Bambu PLA Glow Orange |
 | PLA Green | Eryone PLA Basic Green |
 | PLA Magenta | Overture Easy PLA Magenta |
-| PLA Matte Black | Overture PLA Matte Black |
-| PLA Matte Colorful Mist | Ziro PLA Matte Colorful Mist |
-| PLA Matte White | 3DHojor Matte PLA Milky White |
-| PLA Matte Red/Blue/Yellow | OVV3D PLA Matte R/B/Y |
 | PLA Purple | Eryone PLA Basic Purple |
 | PLA Sedimentary Rock | Overture PLA Rock Sedimentary |
 | PLA Shimmer Dark Green | Overture Easy PLA Shimmer Dark Green |
@@ -43,6 +39,15 @@ Swatches are in `Portfolio2025/Benchy swatches/web`. File names use `-` where th
 | PLA Silk Rose/Sky/Green | Brand unknown |
 | PLA White | Eryone PLA Basic White |
 | PLA Yellow | eSun PLA Lite Yellow |
+
+### PLA Matte
+
+| Name | Filament |
+| --- | --- |
+| PLA Matte Black | Overture PLA Matte Black |
+| PLA Matte Colorful Mist | Ziro PLA Matte Colorful Mist |
+| PLA Matte Red/Blue/Yellow | OVV3D PLA Matte R/B/Y |
+| PLA Matte White | 3DHojor Matte PLA Milky White |
 
 ### PLA+
 
